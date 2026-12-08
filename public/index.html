@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Live Location</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-definitions" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m21 3-6.5 18-3.8-7.7L3 9.5 21 3ZM21 3 10.7 13.3"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.7 1.7m2.6 4.8a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.7-1.7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 22 1-.5c4.3-2.1 7-5 7-9.5V6l-8-3-8 3v6c0 4.5 2.7 7.4 7 9.5l1 .5Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3.5m0 13V22M2 12h3.5m13 0H22"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m7 0v5H5V7h5"/></symbol>
+    <symbol id="directions" viewBox="0 0 24 24"><path d="M5 19v-5a4 4 0 0 1 4-4h9m-5-5 5 5-5 5"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  </svg>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Live Location home">
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg></span>
+        <span>Live<span class="brand-name-accent">Location</span></span>
+      </a>
+      <div class="header-note"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg> Permission-based sharing</div>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <div class="page-heading">
+      <h1 id="page-title">Live location</h1>
+      <p id="page-description">Share where you are in real time with a simple link.</p>
+    </div>
+    <div class="workspace-grid">
+      <div class="sidebar">
+        <section class="card share-card" aria-labelledby="card-title">
+          <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#send"/></svg></div>
+          <h2 id="card-title">Share live location</h2>
+          <p id="card-description">Create a link that updates as you move.</p>
+          <div id="sender-controls">
+            <fieldset id="durations">
+              <legend><svg class="icon" aria-hidden="true"><use href="#clock"/></svg> Sharing duration</legend>
+              <div class="duration-options">
+                <label><input type="radio" name="duration" value="15"> <span>15 min</span></label>
+                <label><input type="radio" name="duration" value="60" checked> <span>1 hour</span></label>
+                <label><input type="radio" name="duration" value="480"> <span>8 hours</span></label>
+              </div>
+            </fieldset>
+            <button class="button primary" id="start" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#send"/></svg>
+              <span id="start-label">Start sharing</span>
+            </button>
+            <button class="button stop" id="stop-sharing" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#stop"/></svg> Stop sharing
+            </button>
+            <div class="share-link">
+              <label for="share-url"><svg class="icon" aria-hidden="true"><use href="#link"/></svg> Share link</label>
+              <div class="link-field">
+                <input id="share-url" type="text" placeholder="Your link will appear here" readonly disabled>
+                <button id="copy-link" class="icon-button" type="button" aria-label="Copy link" title="Copy link" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+                </button>
+              </div>
+              <button id="share-link" class="button secondary" type="button" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#send"/></svg> Share link
+              </button>
+            </div>
+          </div>
+          <div id="viewer-controls" hidden>
+            <div class="viewer-details" id="viewer-details" hidden>
+              <span>Link expires</span>
+              <time id="viewer-expiry"></time>
+            </div>
+            <a class="button primary" id="directions-link" target="_blank" rel="noopener noreferrer" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#directions"/></svg>
+              Get directions in Google Maps
+            </a>
+            <a class="button secondary" id="open-map" target="_blank" rel="noopener noreferrer" hidden>
+              Open in OpenStreetMap
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </div>
+          <p id="feedback" class="feedback" role="status" hidden></p>
+        </section>
+
+        <aside class="privacy-card" id="privacy-card">
+          <span class="privacy-icon"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg></span>
+          <div><h3>You control who gets the link</h3><p>Anyone with the link can view your location until you stop sharing or the link expires.</p></div>
+        </aside>
+      </div>
+
+      <section class="card map-card" aria-labelledby="map-heading">
+        <div class="map-header">
+          <div class="map-header-title">
+            <span class="map-heading-icon"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg></span>
+            <h2 id="map-heading">Location map</h2>
+          </div>
+          <span class="status" id="map-status"><span class="status-dot"></span><span id="map-status-label">Not sharing</span></span>
+        </div>
+        <div class="map-body">
+          <div id="map" tabindex="0" role="region" aria-label="Interactive map. Use arrow keys to pan and plus or minus to zoom.">
+            <div id="map-tiles" aria-hidden="true"></div>
+            <div id="map-position" aria-hidden="true" hidden><div id="map-accuracy"></div><div class="map-point"></div></div>
+          </div>
+          <div class="map-layers" role="group" aria-label="Map view">
+            <button id="street-view" type="button" aria-pressed="true">Map</button>
+            <button id="satellite-view" type="button" aria-pressed="false">Satellite</button>
+          </div>
+          <span id="tile-warning" class="tile-warning" role="status" hidden>Map imagery unavailable</span>
+          <div class="map-actions">
+            <div class="zoom-group">
+              <button class="icon-button" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+              <button class="icon-button" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            </div>
+            <button class="icon-button center-map" id="center-map" type="button" aria-label="Find my location" title="Find my location"><svg class="icon" aria-hidden="true"><use href="#locate"/></svg></button>
+          </div>
+          <div class="attribution">
+            <span id="street-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span>
+            <span id="satellite-credit" hidden><a href="https://cloudless.eox.at/#license" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span>
+          </div>
+        </div>
+        <div class="map-footer">
+          <div class="map-footer-text">
+            <span class="location-icon"><svg class="icon" aria-hidden="true"><use href="#locate"/></svg></span>
+            <div><strong id="position-label">Location preview</strong><span id="position-detail">Use the locate button to find yourself on the map.</span></div>
+          </div>
+          <span class="map-meta" id="map-meta">Preview map</span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">Develop by <strong>Madhav infotech</strong></div>
+  </footer>
+</body>
+</html>
